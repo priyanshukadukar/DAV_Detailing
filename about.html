@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarShow - About Us</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#dcdcdc;
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:100%;
+   margin-top: 65px;
+    /* min-height:95vh; */
+    background:#f4f4f4;
+   
+
+    padding:50px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.08);
+    animation:fadeIn 1s ease forwards;
+}
+
+ /* ================= HEADER ================= */
+    /* Header animation enhancements */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 40px;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Header entrance animation */
+    header.header-hidden {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    /* Header scroll animation */
+    header.scrolled {
+        padding: 15px 40px;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(15px);
+    }
+
+    /* Header logo animation */
+    .logo {
+        font-weight: 600;
+        letter-spacing: 2px;
+        font-size: 24px;
+        color: #222;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    header.scrolled .logo {
+        transform: scale(0.95);
+        color: #111;
+    }
+
+    /* NAV animations */
+    nav {
+        display: flex;
+        gap: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        font-size: 13px;
+        color: #555;
+        letter-spacing: 1px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        padding: 5px 0;
+    }
+
+    nav a:hover {
+        color: #222;
+        transform: translateY(-2px);
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background:#f5b041;
+        transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    /* Button animation */
+    .btn {
+        border: 1px solid #777;
+        background: transparent;
+        padding: 10px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 12px;
+        letter-spacing: 1px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(34, 34, 34, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .btn:hover {
+        background: #222;
+        color: white;
+        border-color: #222;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(34, 34, 34, 0.2);
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    /* Header menu items animation on load */
+    nav a, .btn {
+        animation: fadeInDown 0.8s ease forwards;
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    nav a:nth-child(1) { animation-delay: 0.1s; }
+    nav a:nth-child(2) { animation-delay: 0.2s; }
+    nav a:nth-child(3) { animation-delay: 0.3s; }
+    nav a:nth-child(4) { animation-delay: 0.4s; }
+    .btn { animation-delay: 0.5s; }
+
+    @keyframes fadeInDown {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* TOGGLE */
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .menu-toggle:hover span {
+        background: #f5b041;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+        height: 2px;
+        background: #333;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+        background: #f5b041;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+        background: #f5b041;
+    }
+
+     @media (max-width: 768px) {
+        header {
+            padding: 18px 25px;
+        }
+
+        header.scrolled {
+            padding: 12px 25px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 250px;
+            height: 100vh;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 100px 30px 30px;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            font-size: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transform: translateX(20px);
+            opacity: 0;
+            animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        nav.active a:nth-child(1) { animation-delay: 0.1s; }
+        nav.active a:nth-child(2) { animation-delay: 0.2s; }
+        nav.active a:nth-child(3) { animation-delay: 0.3s; }
+        nav.active a:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .btn {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: flex;
+        }
+    }
+
+
+/* Hero */
+.hero{
+
+   
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:40px;
+    margin-bottom:60px;
+    align-items:center;
+}
+
+.hero-text{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.05);
+    animation:slideLeft 1s ease;
+}
+
+.hero-text h1{
+    font-family:'Playfair Display', serif;
+    font-size:55px;
+    margin-bottom:25px;
+}
+
+.hero-text p{
+    color:#666;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.hero-text button{
+    padding:14px 35px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-text button:hover{
+    background:#1f2a36;
+    color:white;
+    transform:translateY(-3px);
+}
+
+.hero img{
+    width:100%;
+    border-radius:25px;
+    object-fit:cover;
+    animation:float 4s ease-in-out infinite;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-bottom:60px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    transition:0.4s;
+    animation:fadeUp 1s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.card h4{
+    margin-bottom:5px;
+}
+
+.card p{
+    font-size:14px;
+    color:#666;
+    margin-bottom:12px;
+}
+
+.small-btn{
+    padding:8px 18px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.small-btn:hover{
+    background:#1f2a36;
+    color:white;
+}
+
+/* Bottom */
+.bottom{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.bottom img{
+    width:100%;
+    border-radius:25px;
+    animation:slideLeft 1.2s ease;
+}
+
+.bottom-text{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.05);
+    animation:slideRight 1.2s ease;
+}
+
+.bottom-text h2{
+    font-family:'Playfair Display', serif;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+.bottom-text p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes slideLeft{
+    from{transform:translateX(-50px);opacity:0;}
+    to{transform:translateX(0);opacity:1;}
+}
+
+@keyframes slideRight{
+    from{transform:translateX(50px);opacity:0;}
+    to{transform:translateX(0);opacity:1;}
+}
+
+@keyframes fadeUp{
+    from{transform:translateY(50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    .hero{
+        grid-template-columns:1fr;
+    }
+    .cards{
+        grid-template-columns:repeat(1,1fr);
+    }
+    .bottom{
+        grid-template-columns:1fr;
+    }
+}
+
+.footer-container {
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .footer-bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .car-icon {
+            position: absolute;
+            font-size: 24px;
+            color: #ffcc00;
+            animation: floatCar 20s linear infinite;
+        }
+
+        @keyframes floatCar {
+            0% {
+                transform: translateX(-100px) rotateY(0deg);
+            }
+            50% {
+                transform: translateX(calc(100vw + 100px)) rotateY(0deg);
+            }
+            51% {
+                transform: translateX(calc(100vw + 100px)) rotateY(180deg);
+            }
+            100% {
+                transform: translateX(-100px) rotateY(180deg);
+            }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Logo section animation */
+        .logo-section {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+        }
+
+        .logo-main {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-main::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ffcc00, #ff9900);
+            animation: expandLine 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes expandLine {
+            to {
+                width: 100%;
+            }
+        }
+
+        .logo-tagline {
+            font-size: 14px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #ccc;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .slogan {
+            font-size: 18px;
+            font-style: italic;
+            color: #ffcc00;
+            padding-left: 20px;
+            border-left: 3px solid #ffcc00;
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        /* Services section animation */
+        .services-section {
+            animation: slideInUp 0.8s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #ffcc00;
+        }
+
+        .services-list {
+            list-style: none;
+        }
+
+        .services-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .services-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #ffcc00;
+            font-size: 18px;
+        }
+
+        .services-list li:hover {
+            color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        /* Hours section animation */
+        .hours-section {
+            animation: slideInUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list span:first-child {
+            color: #ccc;
+        }
+
+        .hours-list span:last-child {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        /* Contact section animation */
+        .contact-section {
+            animation: slideInRight 0.8s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+        }
+
+        .company-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .address {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255, 204, 0, 0.1);
+            border-radius: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.2);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 204, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 204, 0, 0);
+            }
+        }
+
+      
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 2px solid #ffcc00;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .map-link:hover {
+            background: #ffcc00;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+        .map-link i {
+            font-size: 18px;
+        }
+
+        /* Footer bottom */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+            animation: fadeIn 1s ease-out 1s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+            opacity: 0;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ffcc00;
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffcc00;
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .logo-main {
+                font-size: 28px;
+            }
+
+            .logo-tagline {
+                font-size: 12px;
+                letter-spacing: 5px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                padding: 0 15px;
+            }
+
+            .logo-main {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+
+        /* Glow animation for logo */
+        /* .logo-main {
+            animation: glow 3s ease-in-out infinite alternate;
+        } */
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ffcc00, 0 0 20px #ffcc00;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff9900, 0 0 40px #ff9900;
+            }
+        }
+
+        /* Bounce animation for services */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .services-list li:nth-child(1) { animation: bounce 2s ease-in-out 2.5s infinite; }
+        .services-list li:nth-child(2) { animation: bounce 2s ease-in-out 2.7s infinite; }
+        .services-list li:nth-child(3) { animation: bounce 2s ease-in-out 2.9s infinite; }
+        .services-list li:nth-child(4) { animation: bounce 2s ease-in-out 3.1s infinite; }
+
+
+
+</style>
+</head>
+<body>
+ <header id="mainHeader" class="header-hidden">
+        <div class="logo">DAV</div>
+
+        <nav id="navMenu">
+           <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+             <a href="Gallery.html">GALLERY</a>
+            <a href="service.html">SERVICES</a>
+                <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <button class="btn">BOOK NOW</button>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+<div class="container">
+
+   
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1>About Us</h1>
+            <p>
+                We are passionate about cars and innovation. Our mission is to deliver
+                premium automotive experiences with cutting-edge technology and refined craftsmanship.
+            </p>
+            <button>Learn More</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Car">
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="img/Wheel_Caliper_Coating_3x4.png">
+            <!-- <h4>Angel Taylor</h4>
+            <p>Senior Automotive Engineer</p>
+            <button class="small-btn">Details</button> -->
+        </div>
+
+        <div class="card">
+            <img src="img/permium.png">
+            <!-- <h4>Sophia Adams</h4>
+            <p>Interior Specialist</p>
+            <button class="small-btn">Details</button> -->
+        </div>
+
+        <div class="card">
+            <img src="img/hydro.png">
+            <!-- <h4>Sedona Elite</h4>
+            <p>Design & Styling</p>
+            <button class="small-btn">Details</button> -->
+        </div>
+
+        <div class="card">
+            <img src="img/Premium_Satin_PPF_Yellow_Car.png">
+            <!-- <h4>Testimonial</h4>
+            <p>“An exceptional automotive experience.”</p>
+            <button class="small-btn">Read</button> -->
+        </div>
+    </div>
+
+    <div class="bottom">
+        <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5">
+        <div class="bottom-text">
+            <h2>Metalurgy Test Miles</h2>
+            <p>
+                Our vehicles undergo rigorous testing and precision engineering
+                to ensure durability, performance, and unmatched driving pleasure.
+            </p>
+        </div>
+    </div>
+
+
+    
+</div>
+
+
+
+<script>
+      // Header animation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('mainHeader');
+            
+            // Show header with animation after a short delay
+            setTimeout(() => {
+                header.classList.remove('header-hidden');
+                header.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                
+                // Animate nav items
+                const navItems = document.querySelectorAll('nav a, .btn');
+                navItems.forEach((item, index) => {
+                    item.style.animationDelay = `${0.1 * (index + 1)}s`;
+                });
+            }, 300);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById("navMenu");
+            const menuToggle = document.querySelector(".menu-toggle");
+
+            navMenu.classList.toggle("active");
+            menuToggle.classList.toggle("active");
+
+            // Close menu when clicking a link
+            if (navMenu.classList.contains("active")) {
+                const navLinks = document.querySelectorAll("nav a");
+                navLinks.forEach(link => {
+                    link.addEventListener("click", () => {
+                        navMenu.classList.remove("active");
+                        menuToggle.classList.remove("active");
+                    });
+                });
+            }
+        }
+
+</script>
+
+</body>
+</html>

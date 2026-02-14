@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPEL Expanding Scroll Effect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        /* The container that allows scrolling */
+        .scroll-container {
+            width: 100%;
+        }
+
+        /* 1. THE WRAPPER (Creates space for scrolling) */
+        .section-wrapper {
+            height: 200vh; /* Extra height to give room for the expansion animation */
+            view-timeline-name: --section-timeline;
+        }
+
+        /* 2. THE STICKY BOX (The part that expands) */
+        .sticky-box {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 500px; /* Starting Width */
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 20px; /* Rounded corners when small */
+            
+            /* Animation Binding */
+            animation: grow-and-fix linear forwards;
+            animation-timeline: --section-timeline;
+            animation-range: entry 100% exit 0%;
+        }
+
+        /* 3. EXPANSION ANIMATION */
+        @keyframes grow-and-fix {
+            0% {
+                width: 500px;
+                border-radius: 40px;
+            }
+            100% {
+                width: 100vw;
+                border-radius: 0px;
+            }
+        }
+
+        /* 4. VIDEO BACKGROUND */
+        .bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        /* 5. CONTENT ANIMATION */
+        .content {
+            text-align: center;
+            padding: 20px;
+            animation: fade-in linear forwards;
+            animation-timeline: --section-timeline;
+            animation-range: entry 150% exit 50%;
+        }
+
+        @keyframes fade-in {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 35px;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Helper for the gap between sections */
+        .spacer { height: 10vh; }
+    </style>
+</head>
+<body>
+
+    <main class="scroll-container">
+        
+        
+
+      
+        <div class="section-wrapper">
+            <div class="sticky-box">
+                <video autoplay muted loop playsinline class="bg-video">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-rain-on-the-windshield-of-a-car-32832-large.mp4" type="video/mp4">
+                </video>
+                <div class="content">
+                    <h1>Window Tint</h1>
+                    <p>Watch the edges expand as you scroll.</p>
+                    <a href="#" class="btn">Explore Tint</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="section-wrapper">
+            <div class="sticky-box">
+                <video autoplay muted loop playsinline class="bg-video">
+                    <source src="img/WhatsApp Video 2026-02-09 at 2.04.20 PM.mp4" type="video/mp4">
+                </video>
+                <div class="content">
+                    <h1>Windshield Film</h1>
+                    <p>Total screen coverage achieved.</p>
+                    <a href="#" class="btn">View Products</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
